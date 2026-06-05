@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TODOアプリ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="title">TODO</h1>
+    </header>
+
+    <main class="main">
+      <div class="input-area">
+        <input
+          type="text"
+          id="todo-input"
+          class="todo-input"
+          placeholder="タスクを入力してください..."
+          autocomplete="off"
+          aria-label="新しいタスク"
+        >
+        <button id="add-btn" class="add-btn" aria-label="タスクを追加">追加</button>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="フィルター">
+        <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">すべて</button>
+        <button class="filter-tab" data-filter="active" role="tab" aria-selected="false">未完了</button>
+        <button class="filter-tab" data-filter="completed" role="tab" aria-selected="false">完了済み</button>
+      </div>
+
+      <ul class="todo-list" id="todo-list" aria-label="タスク一覧"></ul>
+
+      <div class="empty-state" id="empty-state" aria-live="polite">
+        <div class="empty-icon">&#10003;</div>
+        <p>タスクがありません</p>
+      </div>
+
+      <footer class="footer" id="footer">
+        <span class="item-count" id="item-count" aria-live="polite"></span>
+        <button class="clear-btn" id="clear-btn">完了済みを削除</button>
+      </footer>
+    </main>
+
+    <p class="hint">ダブルクリックでタスクを編集できます</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
